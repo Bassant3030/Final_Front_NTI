@@ -1,0 +1,34 @@
+.purchase-card {
+  border: 1px solid #999;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  background-color: #f1f1f1;
+}
+
+.purchase-card h3 {
+  margin: 0 0 5px 0;
+}
+
+.purchase-card ul {
+  padding-left: 20px;
+}
+
+.btn-update {
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-update:hover {
+  background-color: #21618c;
+}
+
+.no-data {
+  color: #888;
+  font-style: italic;
+  margin-bottom: 15px;
+}

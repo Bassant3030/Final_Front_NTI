@@ -1,0 +1,87 @@
+<div class="container mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+      <h2 class="mb-0 fs-4 fw-semibold"><i class="fa-solid fa-boxes-stacked me-2"></i>Add New Product</h2>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="productForm" (ngSubmit)="submit()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-medium">Product Name</label>
+            <input type="text" class="form-control" formControlName="name" placeholder="Enter product name">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-medium">Slug</label>
+            <input type="text" class="form-control" formControlName="slug" placeholder="product-slug">
+          </div>
+
+          <div class="col-12 mb-3">
+            <label class="form-label fw-medium">Description</label>
+            <textarea class="form-control" rows="4" formControlName="desc" placeholder="Detailed product description..."></textarea>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-medium">Price (USD)</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input type="number" class="form-control" formControlName="price" min="0" step="0.01">
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-medium">Stock Quantity</label>
+            <input type="number" class="form-control" formControlName="stock" min="0">
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-medium d-block">Status</label>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" formControlName="isActive" id="activeSwitch">
+              <label class="form-check-label" for="activeSwitch">
+                {{ productForm.get('isActive')?.value ? 'Active' : 'Inactive' }}
+              </label>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-medium">Category</label>
+            <select class="form-select" formControlName="category">
+              <option value="">Select a category</option>
+              <option *ngFor="let c of categories" [value]="c._id">
+                {{ c.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-medium">Sub Category</label>
+            <select class="form-select" formControlName="subCategory">
+              <option value="">Select a sub-category</option>
+              <option *ngFor="let s of subCategories" [value]="s._id">
+                {{ s.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-12 mb-4">
+            <label class="form-label fw-medium">Product Images</label>
+            <input type="file" class="form-control" (change)="onImageChange($event)" accept="image/*">
+            <div class="form-text">Recommended size: 800x800px, max 2MB</div>
+          </div>
+
+          <div class="col-12">
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-primary px-4" [disabled]="productForm.invalid">
+                <i class="fa-solid fa-plus me-2"></i>Add Product
+              </button>
+              <button type="button" class="btn btn-outline-secondary" routerLink="/admin/products">
+                Back to Products
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3">User Testimonial</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading">Loading...</div>
+
+  <!-- عنده Testimonial -->
+  <div *ngIf="!loading && mine" class="card p-3 shadow-sm">
+    <h4>Your Testimonial</h4>
+
+    <p><strong>Rating:</strong> {{ mine.rating }} ⭐</p>
+    <p><strong>Comment:</strong><br> {{ mine.comment }}</p>
+
+    <button class="btn btn-danger mt-2" (click)="deleteTestimonial()">
+      Delete
+    </button>
+  </div>
+
+  <!-- معندوش Testimonial → يظهر فورم الإضافة -->
+  <div *ngIf="!loading && !mine" class="card p-3 shadow-sm">
+    <h4>Add Testimonial</h4>
+
+    <textarea class="form-control mb-2"
+              [(ngModel)]="comment"
+              placeholder="Write your comment..."></textarea>
+
+    <label>Rating:</label>
+    <select class="form-control mb-2" [(ngModel)]="rating">
+      <option *ngFor="let r of [1,2,3,4,5]" [value]="r">{{ r }}</option>
+    </select>
+
+    <button class="btn btn-primary"
+            [disabled]="adding"
+            (click)="addTestimonial()">
+      {{ adding ? 'Adding...' : 'Add Testimonial' }}
+    </button>
+  </div>
+
+  <hr>
+
+  <h4>What People Say</h4>
+
+  <div *ngFor="let t of others" class="card mb-2 p-2 shadow-sm">
+    <strong>{{ t.rating }} ⭐</strong>
+    <p>{{ t.comment }}</p>
+  </div>
+
+</div>

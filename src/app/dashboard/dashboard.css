@@ -1,0 +1,10 @@
+.activeLink{
+
+    color: red;
+    font-weight: 600;
+
+}
+
+ .nav-link:hover {
+    text-decoration: underline;
+  }

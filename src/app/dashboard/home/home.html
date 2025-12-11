@@ -1,0 +1,145 @@
+<h2>Admin Dashboard</h2>
+<div class="container my-5">
+
+  <!-- Testimonials Carousel -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted">Loading testimonials...</p>
+  </div>
+
+  <div *ngIf="!loading && testimonials.length > 0" id="testimonialCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div *ngFor="let t of testimonials; let i = index" class="carousel-item" [ngClass]="{'active': i === 0}">
+        <div class="d-flex flex-column align-items-center justify-content-center p-4 bg-light rounded shadow-sm">
+          <img *ngIf="t.image" [src]="t.image" class="rounded-circle mb-3" alt="User" width="80" height="80">
+          <h5 class="fw-bold">{{ t.name }}</h5>
+          <p class="text-muted fst-italic">"{{ t.comment }}"</p>
+          <div class="text-warning">
+            <span *ngFor="let star of [1,2,3,4,5]">
+              <i class="fa-solid" [ngClass]="star <= t.rating ? 'fa-star' : 'fa-star text-light'"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- ================== Dashboard Statistics Cards ================== -->
+  <div class="row g-3">
+
+    <!-- 1. Active Users -->
+    <div class="col-md-6">
+      <div class="card text-white bg-primary shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Active Users = Not Deleted</h5>
+            <p class="card-text fs-3">{{ userCount }}</p>
+          </div>
+          <i class="fa-solid fa-users fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Active Products -->
+    <div class="col-md-6">
+      <div class="card text-white bg-success shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Active Products</h5>
+            <p class="card-text fs-3">{{ activeProductCount }}</p>
+          </div>
+          <i class="fa-solid fa-box-open fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Purchases Cancelled by User -->
+    <div class="col-md-6 mt-3">
+      <div class="card text-white bg-danger shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Purchases Cancelled by User</h5>
+            <p class="card-text fs-3">{{ cancelledByUserCount }}</p>
+          </div>
+          <i class="fa-solid fa-ban fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Purchases Cancelled by Admin -->
+    <div class="col-md-6 mt-3">
+      <div class="card text-white bg-secondary shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Purchases Cancelled by Admin</h5>
+            <p class="card-text fs-3">{{ cancelledByAdminCount }}</p>
+          </div>
+          <i class="fa-solid fa-user-shield fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Pending + Processing -->
+    <div class="col-md-6 mt-3">
+      <div class="card text-white bg-warning shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Pending + Processing</h5>
+            <p class="card-text fs-3">{{ pendingProcessingCount }}</p>
+          </div>
+          <i class="fa-solid fa-clock fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Returned -->
+    <div class="col-md-6 mt-3">
+      <div class="card text-white bg-info shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Returned</h5>
+            <p class="card-text fs-3">{{ returnedCount }}</p>
+          </div>
+          <i class="fa-solid fa-rotate-left fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Pending Only -->
+    <div class="col-md-6 mt-3">
+      <div class="card text-white bg-warning shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Pending</h5>
+            <p class="card-text fs-3">{{ pendingCount }}</p>
+          </div>
+          <i class="fa-solid fa-hourglass-start fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Processing Only -->
+    <div class="col-md-6 mt-3">
+      <div class="card text-white bg-warning shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="card-title">Processing</h5>
+            <p class="card-text fs-3">{{ processingCount }}</p>
+          </div>
+          <i class="fa-solid fa-spinner fa-2x"></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

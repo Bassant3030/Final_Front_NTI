@@ -1,0 +1,77 @@
+<div class="container my-5">
+  <h2 class="mb-4 border-bottom pb-3">
+    <i class="fa-solid fa-bag-shopping me-2"></i>My Purchases
+  </h2>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 fs-5 text-muted">Loading your purchases...</p>
+  </div>
+
+  <div *ngIf="!isLoading && purchases.length === 0" class="text-center py-5">
+    <div class="mb-4">
+      <i class="fa-solid fa-box-open fa-4x text-muted"></i>
+    </div>
+    <h3 class="text-muted mb-3">No purchases yet</h3>
+    <p class="text-muted mb-4">You have no purchases yet.</p>
+    <a routerLink="/products" class="btn btn-primary btn-lg">
+      <i class="fa-solid fa-bag-shopping me-2"></i>Browse Products
+    </a>
+  </div>
+
+  <div *ngIf="!isLoading && paginatedPurchases.length > 0">
+    <div *ngFor="let purchase of paginatedPurchases; trackBy: trackById" class="card mb-4 shadow-sm">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Purchase ID: {{ purchase._id }}</h5>
+        <span [class]="getStatusBadgeClass(purchase.status)" class="badge">
+          {{ purchase.status }}
+        </span>
+      </div>
+      
+      <div class="card-body">
+        <p class="mb-2">Status: <strong>{{ purchase.status }}</strong></p>
+        <p class="mb-2">Purchase Date: {{ purchase.purchaseAt | date:'short' }}</p>
+        <p class="mb-3">Total Amount: <strong>{{ getTotalAmount(purchase) }}</strong></p>
+
+        <h6 class="border-top pt-3 mt-3">Products:</h6>
+        <ul class="list-group list-group-flush">
+          <li *ngFor="let item of purchase.products" class="list-group-item d-flex justify-content-between">
+            <span>{{ item.product.name }} - Quantity: {{ item.quantity }} - Price: {{ item.price }}</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <small class="text-muted">Order placed on {{ purchase.purchaseAt | date:'short' }}</small>
+          </div>
+          <div>
+            <button *ngIf="canCancel(purchase.status)" (click)="cancelPurchase(purchase._id)" class="btn btn-outline-danger">
+              <i class="fa-solid fa-ban me-1"></i>Cancel Purchase
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="changePage(currentPage - 1)">Previous</button>
+        </li>
+
+        <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index" [class.active]="currentPage === i+1">
+          <button class="page-link" (click)="changePage(i+1)">{{i+1}}</button>
+        </li>
+
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

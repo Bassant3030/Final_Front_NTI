@@ -1,0 +1,107 @@
+<div class="container my-5">
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 fs-5 text-muted">Loading Cart...</p>
+  </div>
+
+  <div *ngIf="!loading && cart.items.length === 0" class="text-center py-5">
+    <div class="mb-4">
+      <i class="fa-solid fa-cart-shopping fa-4x text-muted"></i>
+    </div>
+    <h3 class="text-muted mb-3">Your cart is empty</h3>
+    <p class="text-muted mb-4">Your cart is empty.</p>
+    <a routerLink="/products" class="btn btn-primary btn-lg">
+      <i class="fa-solid fa-bag-shopping me-2"></i>Start Shopping
+    </a>
+   
+  </div>
+
+  <div *ngIf="!loading && cart.items.length > 0">
+    <h2 class="mb-4 border-bottom pb-3">
+      <i routerLink="#"class="fa-solid fa-cart-shopping me-2"></i>Shopping Cart
+    </h2>
+    
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="ps-4">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Total</th>
+            <th scope="col" class="text-end pe-4">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of cart.items" class="border-top">
+            <td class="ps-4">
+              <div class="d-flex align-items-center">
+                <div class="bg-light rounded p-2 me-3" style="width: 60px; height: 60px;">
+                  <i class="fa-solid fa-box text-primary d-block text-center" style="font-size: 1.5rem; line-height: 60px;"></i>
+                </div>
+                <div>
+                  <h6 class="mb-1">{{item.product.name}}</h6>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="fw-bold text-primary">{{item.price}}</span>
+            </td>
+            <td>
+              <div class="d-flex align-items-center">
+                <button class="btn btn-outline-secondary btn-sm" (click)="decreaseQuantity(item)" style="width: 36px;">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span class="mx-3 fw-bold" style="min-width: 30px; text-align: center;">{{item.quantity}}</span>
+                <button class="btn btn-outline-secondary btn-sm" (click)="increaseQuantity(item)" style="width: 36px;">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </td>
+            <td>
+              <span class="fw-bold">{{item.price * item.quantity}}</span>
+            </td>
+            <td class="text-end pe-4">
+              <button class="btn btn-outline-danger btn-sm" (click)="removeItem(item)">
+                <i class="fa-solid fa-trash me-1"></i>Remove
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-lg-8">
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" (click)="resetCart()">
+            <i class="fa-solid fa-trash-can me-2"></i>Reset Cart
+          </button>
+          <a routerLink="/products" class="btn btn-outline-primary">
+            <i class="fa-solid fa-arrow-left me-2"></i>Continue Shopping
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card border-primary">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fa-solid fa-receipt me-2"></i>Order Summary</h5>
+          </div>
+          <div class="card-body">
+            <h3 class="text-center mb-4">Total: {{cart.totalPrice}}</h3>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary w-50" (click)="checkout()">
+                <i class="fa-solid fa-credit-card me-2"></i>Checkout
+              </button>
+              <button class="btn btn-outline-secondary w-50" (click)="resetCart()">
+                <i class="fa-solid fa-trash-can me-2"></i>Reset Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

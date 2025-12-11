@@ -1,0 +1,50 @@
+<div class="container my-5">
+
+  <!-- Testimonials Carousel -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted">Loading testimonials...</p>
+  </div>
+
+  <div *ngIf="!loading && testimonials.length > 0" id="testimonialCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div *ngFor="let t of testimonials; let i = index" class="carousel-item" [ngClass]="{'active': i === 0}">
+        <div class="d-flex flex-column align-items-center justify-content-center p-4 bg-light rounded shadow-sm">
+          <img *ngIf="t.image" [src]="t.image" class="rounded-circle mb-3" alt="User" width="80" height="80">
+          <h5 class="fw-bold">{{ t.name }}</h5>
+          <p class="text-muted fst-italic">"{{ t.comment }}"</p>
+          <div class="text-warning">
+            <span *ngFor="let star of [1,2,3,4,5]">
+              <i class="fa-solid" [ngClass]="star <= t.rating ? 'fa-star' : 'fa-star text-light'"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <div class="container my-5 d-flex align-items-center justify-content-between flex-wrap">
+    <!-- Banner Image -->
+    <div class="col-md-6 mb-3">
+      <img src="home-banner.png" alt="Shop Banner" class="img-fluid rounded shadow-sm">
+    </div>
+
+    <!-- Call to Action -->
+    <div class="col-md-5 d-flex flex-column align-items-start justify-content-center mb-3">
+      <h2 class="fw-bold">Welcome to Our Store!</h2>
+      <p class="text-muted">Discover our best products now.</p>
+      <a routerLink="/products" class="btn btn-primary btn-lg mt-3">Shop Now</a>
+    </div>
+  </div>
+
+</div>

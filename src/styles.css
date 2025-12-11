@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+/* .bg-primary {
+  background-color: #0A3D91 !important;
+} */
+
+
+/* styles.css */
+
+/* الطريقة 1: إنشاء لون جديد أغمق */
+:root {
+  --bs-primary-dark: #0a58ca;
+  --bs-primary-darker: #08419b;
+}
+
+/* ثم استخدامه في المكونات */
+.custom-dark-bg {
+  background-color: rgba(10, 88, 202, var(--bs-bg-opacity)) !important;
+}
+
+/* الطريقة 2: تغيير اللون الأساسي كاملاً */
+:root {
+  --bs-primary-rgb: 10, 88, 202; /* 0a58ca */
+}

@@ -1,0 +1,87 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <h2 class="card-title fw-bold text-primary">Login</h2>
+            <p class="text-muted">Sign in to your account</p>
+          </div>
+
+          <!-- Form -->
+          <form [formGroup]="loginForm" (ngSubmit)="login()">
+            
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email</label>
+              <input 
+                type="text" 
+                class="form-control form-control-lg"
+                formControlName="email"
+                [class.is-invalid]="email?.invalid && email?.touched"
+                placeholder="Enter your email">
+              <div *ngIf="email?.invalid && email?.touched" class="invalid-feedback">
+                Email is required and must be valid
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Password</label>
+              <input 
+                type="password" 
+                class="form-control form-control-lg"
+                formControlName="password"
+                [class.is-invalid]="password?.invalid && password?.touched"
+                placeholder="Enter your password">
+              <div *ngIf="password?.invalid && password?.touched" class="invalid-feedback">
+                Password is required
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-lg w-100 mb-3"
+              [disabled]="loginForm.invalid">
+              Login
+            </button>
+
+          </form>
+
+          <!-- Register Link -->
+          <div class="text-center mt-4 pt-3 border-top">
+            <p class="mb-0">
+              Don't have an account? 
+              <a routerLink="/register" class="text-primary fw-semibold text-decoration-none">
+                Register here
+              </a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <form [formGroup]="loginForm" (ngSubmit)="login()">
+  <div>
+    <label>Email:</label>
+    <input type="text" formControlName="email">
+    <div *ngIf="email?.invalid && email?.touched" style="color:red">
+      Email is required and must be valid
+    </div>
+  </div>
+
+  <div>
+    <label>Password:</label>
+    <input type="password" formControlName="password">
+    <div *ngIf="password?.invalid && password?.touched" style="color:red">
+      Password is required
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form> -->

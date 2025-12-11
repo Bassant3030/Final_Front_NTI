@@ -1,0 +1,58 @@
+<div class="container my-5">
+  <div class="card p-4 shadow-sm" *ngIf="user">
+    <h3 class="mb-4">My Account</h3>
+
+    <!-- صورة المستخدم -->
+    <div class="text-center mb-4">
+      <img 
+        [src]="user.userImgURL ? 'http://localhost:3000/uploads/' + user.userImgURL : 'http://localhost:3000/uploads/no-image.png'" 
+        class="rounded-circle" 
+        alt="{{user.name}}" 
+        width="120" 
+        height="120"
+      />
+    </div>
+
+    <!-- عرض البيانات -->
+    <div *ngIf="!editMode">
+      <p><strong>Name:</strong> {{ user.name }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Phone:</strong> {{ user.phone || '-' }}</p>
+      <p><strong>Address:</strong> {{ user.address || '-' }}</p>
+
+      <button class="btn btn-primary me-2" (click)="toggleEdit()">Edit</button>
+      <button class="btn btn-danger" (click)="deleteAccount()">Delete</button>
+    </div>
+
+    <!-- تعديل البيانات -->
+    <div *ngIf="editMode">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input [(ngModel)]="formData.name" class="form-control"/>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input [(ngModel)]="formData.phone" class="form-control"/>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input [(ngModel)]="formData.address" class="form-control"/>
+      </div>
+
+      <!-- <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" [(ngModel)]="formData.password" class="form-control"/>
+      </div> -->
+      <div class="mb-3">
+  <label class="form-label">Password</label>
+  <input type="password" [(ngModel)]="formData.password" class="form-control" disabled/>
+</div>
+
+
+      <button class="btn btn-success me-2" (click)="saveChanges()">Save</button>
+      <button class="btn btn-secondary" (click)="toggleEdit()">Cancel</button>
+    </div>
+  </div>
+</div>

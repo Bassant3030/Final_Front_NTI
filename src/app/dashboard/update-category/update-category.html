@@ -1,0 +1,93 @@
+<div class="container mt-4">
+  <h3 class="mb-3">Manage Categories</h3>
+
+  <!-- Edit Form (appears when editing) -->
+  <div *ngIf="editId" class="card mb-4 p-3 shadow-sm">
+    <h5 class="mb-3">تعديل الفئة</h5>
+    <form (ngSubmit)="saveEdit()" [formGroup]="editForm">
+      <div class="row">
+        <!-- image left -->
+        <div class="col-md-3 text-center">
+          <!-- preview -->
+          <img
+            [src]="selectedImage ? (selectedImage) : ('/uploads/' + (currentCategory?.image || ''))"
+            class="img-fluid rounded mb-2"
+            style="width:100px; height:100px; object-fit:cover;"
+          >
+          <input type="file" class="form-control form-control-sm" (change)="onFileChange($event)">
+        </div>
+
+        <!-- fields right -->
+        <div class="col-md-9">
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input class="form-control" formControlName="name" />
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Slug</label>
+            <input class="form-control" formControlName="slug" />
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" formControlName="description"></textarea>
+          </div>
+
+          <div class="mt-2">
+            <button class="btn btn-success btn-sm me-2" type="submit">OK</button>
+            <button class="btn btn-secondary btn-sm" type="button" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="loading" class="text-center py-4">Loading...</div>
+
+  <table *ngIf="!loading" class="table table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Slug</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of paginated">
+        <td style="width:100px;">
+          <img
+            [src]="c.image ? ('http://localhost:3000/uploads/' + c.image) : 'assets/no-image.png'"
+            class="img-fluid rounded"
+            style="width:100px; height:100px; object-fit:cover;"
+          >
+        </td>
+        <td>{{c.name}}</td>
+        <td>{{c.slug}}</td>
+        <td class="text-truncate" style="max-width:300px;">{{c.description}}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="startEdit(c)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteCategory(c._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalPages > 1" class="mt-3">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="changePage(currentPage - 1)">Prev</button>
+      </li>
+      <li class="page-item" *ngFor="let p of [].constructor(totalPages); let i = index" [class.active]="currentPage === i+1">
+        <button class="page-link" (click)="changePage(i+1)">{{i+1}}</button>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>

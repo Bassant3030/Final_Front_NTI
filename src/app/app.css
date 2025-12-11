@@ -1,0 +1,23 @@
+/* تطبيق بعض اللمسات إذا احتجت */
+:host ::ng-deep .card {
+  border-radius: 12px;
+}
+
+:host ::ng-deep .form-control, 
+:host ::ng-deep .form-select {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+:host ::ng-deep .form-control:focus, 
+:host ::ng-deep .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+:host ::ng-deep .btn-primary {
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-weight: 500;
+}

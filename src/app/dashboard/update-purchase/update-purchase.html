@@ -1,0 +1,98 @@
+<div class="container mt-4">
+  <h3 class="mb-3">Manage Purchases</h3>
+
+  <!-- Edit Form -->
+  <div *ngIf="editId" class="card mb-4 p-3 shadow-sm">
+    <h5 class="mb-3">تحديث بيانات الشراء</h5>
+
+    <form [formGroup]="editForm" (ngSubmit)="saveEdit(true)">
+      <div class="row">
+
+        <div class="col-md-6 mb-2">
+          <label class="form-label">Status</label>
+          <select class="form-control" formControlName="status">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled by Customer">Cancelled by Customer</option>
+            <option value="Cancelled by Admin">Cancelled by Admin</option>
+            <option value="Customer Did Not Receive">Customer Did Not Receive</option>
+            <option value="Returned">Returned</option>
+          </select>
+        </div>
+
+        <div formGroupName="userSnapshot" class="col-md-6 mb-2">
+          <label class="form-label">User Name</label>
+          <input class="form-control" formControlName="name">
+
+          <label class="form-label mt-2">Phone</label>
+          <input class="form-control" formControlName="phone">
+
+          <label class="form-label mt-2">Address</label>
+          <input class="form-control" formControlName="address">
+        </div>
+
+        <div class="col-12 mt-2">
+          <button class="btn btn-success btn-sm me-2" type="submit">OK</button>
+          <button class="btn btn-secondary btn-sm" type="button" (click)="cancelEdit()">Cancel</button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <table *ngIf="!loading" class="table table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>User</th>
+        <th>Products</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Purchase Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of paginated">
+        <td>{{p.userSnapshot.name}}</td>
+        <td>
+          <ul class="list-unstyled">
+            <li *ngFor="let item of p.products">{{item.product.name}}</li>
+          </ul>
+        </td>
+        <td>
+          <ul class="list-unstyled">
+            <li *ngFor="let item of p.products">{{item.quantity}}</li>
+          </ul>
+        </td>
+        <td>{{p.status}}</td>
+        <td>{{p.purchaseAt | date:'short'}}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="startEdit(p)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalPages > 1" class="mt-3">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="changePage(currentPage - 1)">Prev</button>
+      </li>
+
+      <li class="page-item"
+          *ngFor="let p of [].constructor(totalPages); let i = index"
+          [class.active]="currentPage === i + 1">
+        <button class="page-link" (click)="changePage(i + 1)">{{i + 1}}</button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>

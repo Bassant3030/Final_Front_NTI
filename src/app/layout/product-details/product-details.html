@@ -1,0 +1,76 @@
+<div class="container my-5">
+  @if(product) {
+    <div class="row">
+      <!-- الصورة -->
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 text-center" style="background-color: #f8f9fa; min-height: 400px;">
+            <img 
+              [src]="staticURL +'/'+ product.imgURL" 
+              alt="{{product.name}}"
+              class="img-fluid" 
+              style="max-height: 350px;"
+            >
+          </div>
+        </div>
+      </div>
+      
+      <!-- التفاصيل -->
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <!-- الاسم -->
+            <h1 class="card-title display-5 mb-3">{{product.name}}</h1>
+            
+            <!-- الوصف -->
+            <p class="card-text fs-5 mb-4" style="line-height: 1.6;">{{product.desc}}</p>
+            
+            <!-- السعر -->
+            <div class="mb-4">
+              <span class="display-6 fw-bold text-primary">Price: {{product.price}}</span>
+            </div>
+            
+            <!-- أزرار السلة -->
+            <div class="d-grid gap-2 d-md-flex">
+              <!-- زر الإضافة للسلة -->
+              <button 
+                class="btn btn-primary btn-lg flex-grow-1 me-md-2 mb-2"
+                (click)="addToCart(product)"
+              >
+                <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+              </button>
+              
+              <!-- زر الحذف من السلة (يظهر فقط إذا المنتج في السلة) -->
+              @if(isInCart(product)) {
+                <button 
+                  class="btn btn-outline-danger btn-lg mb-2"
+                  (click)="removeFromCart(product)"
+                >
+                  <i class="fa-solid fa-trash-can me-2"></i>Remove from Cart
+                </button>
+              }
+              
+              <!-- زر العودة -->
+              <button 
+                class="btn btn-outline-secondary btn-lg mb-2"
+                routerLink="/products"
+              >
+                <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
+              </button>
+            </div>
+            
+            <!-- مؤشر "في السلة" -->
+            @if(isInCart(product)) {
+              <div class="alert alert-success mt-3 mb-0 d-flex align-items-center" role="alert">
+                <i class="fa-solid fa-check-circle me-2"></i>
+                This product is in your cart
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  
+
+</div>

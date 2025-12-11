@@ -1,0 +1,184 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="navbar-brand fw-bold fs-4">
+      NUVOLA 
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="userNav">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <li class="nav-item">
+          <a class="nav-link" routerLink="user-home"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="products"><i class="fa-solid fa-box-open"></i> Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="categories"><i class="fa-solid fa-box-open"></i> Categories</a>
+        </li>
+    
+       
+        <li class="nav-item">
+          <a class="nav-link" routerLink="testimonial"><i class="fa-solid fa-comment"></i> Testimonial</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="cart"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="my-purchases"><i class="fa-solid fa-bag-shopping"></i> Purchases</a>
+        </li>
+
+
+        <!-- Admin only -->
+        @if (isAdmin) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+          </li>
+        }
+
+        <!-- User only -->
+        @if (isUser) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="cart"><i class="fa-solid fa-cart-arrow-down"></i> My Cart</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="testimonial"><i class="fa-solid fa-comment-dots"></i> Testimonials</a>
+          </li>
+        }
+
+      </ul>
+
+      <!-- Right Side -->
+      <div class="d-flex align-items-center gap-3 text-white">
+
+        @if(name !== ''){
+          <span><i class="fa-solid fa-user"></i> {{name}}</span>
+
+          <a class="btn btn-light btn-sm" routerLink="account">
+            <i class="fa-solid fa-circle-user"></i> Account
+          </a>
+
+          <button class="btn btn-outline-light btn-sm" (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        }
+        @else{
+          <a class="btn btn-light btn-sm" routerLink="login">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+          </a>
+        }
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<footer class="bg-dark text-white py-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <!-- معلومات الموقع -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="fw-bold mb-3">
+          NUVOLA
+        </h5>
+        <p class="text-light mb-3">
+          Welcome to our online store. Find the best products at amazing prices.
+        </p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-white fs-5">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+          <a href="#" class="text-white fs-5">
+            <i class="fa-brands fa-twitter"></i>
+          </a>
+          <a href="#" class="text-white fs-5">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- روابط المستخدم -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="fw-bold mb-3">User Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <a routerLink="home" class="text-light text-decoration-none">
+              <i class="fa-solid fa-house me-2"></i>Home
+            </a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="products" class="text-light text-decoration-none">
+              <i class="fa-solid fa-box-open me-2"></i>All Products
+            </a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="cart" class="text-light text-decoration-none">
+              <i class="fa-solid fa-cart-shopping me-2"></i>My Cart
+            </a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="my-purchases" class="text-light text-decoration-none">
+              <i class="fa-solid fa-bag-shopping me-2"></i>My Purchases
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- مساعدة -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3">Help & Support</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <a routerLink="testimonial" class="text-light text-decoration-none">
+              <i class="fa-solid fa-comment me-2"></i>Testimonials
+            </a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="contact-us" class="text-light text-decoration-none">
+              <i class="fa-solid fa-headset me-2"></i>Contact Us
+            </a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="about-us" class="text-light text-decoration-none">
+              <i class="fa-solid fa-question-circle me-2"></i>About Us
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-light text-decoration-none">
+              <i class="fa-solid fa-shield-alt me-2"></i>Privacy Policy
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- حقوق النشر -->
+    <div class="border-top border-secondary pt-3 mt-3 text-center">
+      <p class="mb-0 text-light">
+        &copy; 2024 NUVOLA Store - Designed for our valued customers
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
